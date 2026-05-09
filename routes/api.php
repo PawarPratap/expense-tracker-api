@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ExpenseController;
 use App\Http\Controllers\Api\BudgetController;
 use App\Http\Controllers\Api\ReportController;
+use App\Http\Controllers\Api\CategoryController;
 
 /*
 |--------------------------------------------------------------------------
@@ -27,13 +28,17 @@ Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/expenses', [ExpenseController::class, 'store']);
     Route::get('/expenses', [ExpenseController::class, 'index']);
+    Route::post('/expenses', [ExpenseController::class, 'store']);
+    Route::put('/expenses/{id}', [ExpenseController::class, 'update']);
     Route::delete('/expenses/{id}', [ExpenseController::class, 'destroy']);
 
     Route::post('/budget', [BudgetController::class, 'setBudget']);
 
     Route::get('/reports/monthly', [ReportController::class, 'monthly']);
     Route::get('/reports/category-wise', [ReportController::class, 'categoryWise']);
+    Route::get('/reports/pie-chart', [ReportController::class, 'pieChart']);
     Route::get('/reports/daily-trend', [ReportController::class, 'dailyTrend']);
+    Route::get('/categories', [CategoryController::class, 'index']);
+
 });

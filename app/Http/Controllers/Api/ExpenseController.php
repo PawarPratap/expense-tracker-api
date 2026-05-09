@@ -42,6 +42,22 @@ class ExpenseController extends Controller
         return response()->json($expenses);
     }
 
+    public function update(Request $request, $id)
+    {
+        $expense = Expense::findOrFail($id);
+
+        $expense->update([
+            'amount' => $request->amount,
+            'category_id' => $request->category_id,
+            'expense_date' => $request->expense_date,
+            'note' => $request->note,
+        ]);
+
+        return response()->json([
+            'message' => 'Expense updated successfully'
+        ]);
+    }
+
     // Delete Expense
     public function destroy($id)
     {
